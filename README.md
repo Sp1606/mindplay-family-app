@@ -1,79 +1,77 @@
-# Mindplay Family
+# Mindplay Family 🧠✨
 
-A beautiful, interactive Flutter application featuring a brain quiz designed for both kids and parents. Spark curiosity, challenge cognitive skills, and track progress together as a family!
-
-## 🌟 Project Overview
-
-**Mindplay Family** is an educational and entertaining quiz application that brings families together through learning. It provides distinct quiz experiences tailored to kids (engaging, visually rich math and science questions) and parents (thought-provoking, advanced cognitive challenges). With local progress tracking, players can monitor their scores and challenge themselves to reach new high scores.
-
-## 🚀 Features
-
-- **Dual Modes (Kids & Parents):**
-  - **Kids Quiz:** Fun, gamified quizzes focused on Math, Science, and general cognitive development, supported by child-friendly assets.
-  - **Parents Quiz:** Advanced questions covering critical thinking, logic, and brain-teasers to keep parents sharp.
-- **Level Selection:** Multiple difficulty tiers to suit different age groups and learning phases.
-- **Progress Tracking & Score Cards:** Score breakdown and high-score tracking persisted locally across sessions.
-- **Interactive Home Dashboard:** Quick access to quiz categories, statistics, and game modes.
-- **Modern & Engaging UI/UX:** Built with clean design, vibrant color palettes, and responsive layouts.
-
-## 🛠️ Tech Stack
-
-- **Framework:** [Flutter](https://flutter.dev/) (SDK version `^3.10.7` or higher)
-- **Language:** [Dart](https://dart.dev/)
-- **State Management & Local Storage:**
-  - `shared_preferences` for persisting high scores and user preferences locally.
-- **Design:** Material Design & Cupertino icons for cross-platform visual consistency.
-
-## ⚙️ Installation Steps
-
-Follow these steps to set up the project locally on your machine:
-
-### Prerequisites
-
-Make sure you have Flutter and Dart installed on your system. You can verify this by running:
-```bash
-flutter doctor
-```
-
-### Setup Instructions
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/Sp1606/mindplay-family-app.git
-   cd mindplay-family-app
-   ```
-
-2. **Fetch Dependencies:**
-   Download all the necessary Dart packages defined in `pubspec.yaml`:
-   ```bash
-   flutter pub get
-   ```
-
-3. **Run the Application:**
-   Start the application on an emulator, simulator, or a connected physical device:
-   ```bash
-   flutter run
-   ```
-
-4. **Build the Application (Optional):**
-   To build a release version:
-   - For Android:
-     ```bash
-     flutter build apk
-     ```
-   - For iOS:
-     ```bash
-     flutter build ios
-     ```
-
-## 📸 Screenshots
-
-*Placeholders for application screenshots. Add screenshots here once the app is running on target devices:*
-
-| Kids Quiz Mode | Parents Quiz Mode | Results & Score Card |
-|:---:|:---:|:---:|
-| *[Screenshot - Kids]* | *[Screenshot - Parents]* | *[Screenshot - Results]* |
+A beautiful, interactive Flutter quiz application designed to engage both kids and parents in collaborative, adaptive brain training. Spark curiosity, challenge cognitive skills, and track progress together as a family!
 
 ---
 
-Developed with ❤️ for family learning.
+## 🌟 Project Overview
+
+**Mindplay Family** is an educational and entertainment platform built with Flutter. It adapts to the player's age and level, providing tailored question sets across various subjects. 
+
+The application implements a custom offline database layer using JSON-serialized `SharedPreferences` to manage user profiles, sessions, quiz history, and progressive level-unlock systems locally and securely.
+
+---
+
+## 🚀 Key Features
+
+*   **🔒 Offline Authentication & User Profiles**
+    *   Register, sign in, and persist user profiles locally.
+    *   Saves names, emails, phone numbers, and child age groups.
+*   **🎭 Dual Mode Dashboard (Kids vs. Parents)**
+    *   **Kids Quest Mode:** Vibrant, gamified, child-safe interface featuring age-appropriate questions (ages 4-15).
+    *   **Parents Discovery Mode:** Sleek, mature theme hosting advanced cognitive tasks, logic puzzles, and trivia.
+*   **🎯 Adaptive Question Filtering**
+    *   Dynamic level-unlocking system up to Level 25 per category.
+    *   Age-gate fallbacks that filter questions based on the child's age range (`minAge` and `maxAge`).
+*   **🧮 Dynamic Math Question Generator**
+    *   Auto-generates arithmetic questions dynamically matching the selected level:
+        *   *Levels 1-10:* Addition challenges.
+        *   *Levels 11-20:* Subtraction challenges.
+        *   *Levels 21-50:* Multiplication challenges.
+*   **📚 Rich Topic Categories**
+    *   Math, Science, History, Geography, Arts, Technology, Mixed Mode, and **Daily Challenges**.
+*   **📊 Score Card & Progress Tracker**
+    *   Historical tracking of quiz attempts.
+    *   Shows a visual breakdown of completed quizzes, scores, and next level unlocks.
+*   **🌐 Online Quiz Flow**
+    *   Interactive skeleton flow for multiplayer / online match-making quizzes.
+
+---
+
+## 🛠️ Tech Stack
+
+*   **Framework:** [Flutter](https://flutter.dev/) (SDK version `^3.10.7` using Material 3 design)
+*   **Language:** [Dart](https://dart.dev/)
+*   **Local Storage & Session Persistence:** `shared_preferences` (configured as a serialized database)
+*   **Typography:** Google Fonts (Roboto)
+
+---
+
+## 📁 Project Directory Structure
+
+```text
+lib/
+├── main.dart                      # App entry point & theme initialization
+├── core/
+│   ├── data/
+│   │   ├── question_generator.dart # Dynamic math generator & option shuffler
+│   │   └── quiz_data.dart          # Static quiz datasets and filter logic
+│   ├── models/
+│   │   ├── question_model.dart     # Question & option structures
+│   │   └── user_model.dart         # User profile & QuizAttempt schemas
+│   ├── services/
+│   │   └── auth_service.dart       # Local registration, login & level unlock logic
+│   └── theme/
+│       └── category_theme.dart     # Visual category-specific styles
+└── features/
+    ├── auth/
+    │   └── login_screen.dart       # Authentication UI
+    ├── home/
+    │   └── home_screen.dart        # Mode switching, daily challenges, and category navigation
+    └── quiz/
+        ├── kids_quiz_screen.dart   # Interactive quiz engine for kids
+        ├── parents_quiz_screen.dart # Advanced quiz engine for parents
+        ├── level_selection_screen.dart # Progress mapping screen (Levels 1-25)
+        ├── online_quiz_flow.dart   # Stub UI for online matchmaking
+        ├── result_screen.dart      # Score breakdowns and animation triggers
+        └── score_card.dart         # Historical score tracking dashboard
